@@ -20,7 +20,7 @@ const int SCL_PIN = 1;
 
 uint8_t broadcastAddr[] = {0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF}; // send to any receiver
 
-//
+
 typedef struct {
   uint32_t opcode; // where 1 means jump and 0 means duck (if I end up implementing duck)
 } msg_t;

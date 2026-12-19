@@ -13,12 +13,14 @@ int servoPin = 14;
 const int downAngle = 0;
 const int upAngle = 20; 
 
+// quickly cause servo to dip down to a lower angle to simulate a key press
 void tapServo() {
   myServo.write(downAngle);
   delay(150);
   myServo.write(upAngle);
 }
 
+// receive message from jump controller and decipher opcode
 void onReceive(const esp_now_recv_info_t *info, const uint8_t *data, int len) {
   if (len != sizeof(msg_t)) return;
   msg_t msg;
@@ -43,6 +45,8 @@ void setup() {
 }
 
 void loop() {
+  
+  // handle the jump by calling tapServo() once
   if (jumpReceived) {
     jumpReceived = false;
     Serial.println("received jump");
